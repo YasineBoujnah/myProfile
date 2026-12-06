@@ -1,0 +1,12 @@
+{
+  "name": "ahmed-yassine-boujnah-profile",
+  "version": "1.0.0",
+  "description": "Portfolio website, contact email server, and Stage PFE CV for Ahmed Yassine Boujnah",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

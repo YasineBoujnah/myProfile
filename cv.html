@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Stage PFE — Ahmed Yassine Boujnah</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2338bdf8'%3EYB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 13mm;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      color: #111827;
+      font-family: "Carlito", "Calibri", "Inter", Arial, sans-serif;
+      font-size: 9.4pt;
+      line-height: 1.32;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Screen toolbar (hidden when printing to PDF) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      background: #0f172a;
+      color: #f8fafc;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .toolbar__left,
+    .toolbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .toolbar__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #1e293b;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .toolbar__btn:hover {
+      border-color: #38bdf8;
+    }
+
+    .toolbar__btn--primary {
+      background: linear-gradient(135deg, #38bdf8, #10b981);
+      color: #04101d;
+      border-color: transparent;
+    }
+
+    .toolbar__note {
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+
+    /* A4 Sheet */
+    .cv-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto 32px;
+      padding: 11mm 13mm;
+      background: #ffffff;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Header */
+    .cv-header {
+      margin-bottom: 7pt;
+    }
+
+    .cv-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 7pt;
+      margin-bottom: 4pt;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #0a0a0a;
+      line-height: 1.08;
+    }
+
+    .cv-headline {
+      font-size: 11.2pt;
+      font-weight: 400;
+      color: #262626;
+    }
+
+    .cv-contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 3pt 11pt;
+      font-size: 8.7pt;
+      color: #1f2937;
+    }
+
+    .cv-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5pt;
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .cv-contact-item:hover {
+      text-decoration: underline;
+    }
+
+    .cv-contact-item svg {
+      width: 9.5pt;
+      height: 9.5pt;
+      flex-shrink: 0;
+      color: #111111;
+    }
+
+    /* Sections */
+    .cv-section {
+      margin-top: 7.5pt;
+    }
+
+    .cv-section-title {
+      margin: 0 0 4.5pt;
+      padding-bottom: 1.5pt;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1.35pt solid #111111;
+    }
+
+    .cv-objective {
+      margin: 0;
+      text-align: left;
+      color: #111827;
+      font-size: 9.2pt;
+      line-height: 1.34;
+    }
+
+    /* Entries */
+    .cv-entry {
+      margin-bottom: 5.5pt;
+    }
+
+    .cv-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }
+
+    .cv-entry-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3pt;
+      font-size: 9.4pt;
+      color: #000000;
+    }
+
+    .cv-entry-title {
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .cv-entry-sub {
+      font-weight: 400;
+      color: #1f2937;
+    }
+
+    .cv-ext-link {
+      display: inline-flex;
+      align-items: center;
+      color: #1f2937;
+      text-decoration: none;
+    }
+
+    .cv-ext-link:hover {
+      color: #0284c7;
+    }
+
+    .cv-ext-link svg {
+      width: 8pt;
+      height: 8pt;
+      vertical-align: middle;
+    }
+
+    .cv-entry-date {
+      flex-shrink: 0;
+      font-size: 8.8pt;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+
+    .cv-entry-org {
+      font-style: italic;
+      font-size: 9.1pt;
+      color: #1f2937;
+      margin-top: 0.5pt;
+    }
+
+    .cv-bullets {
+      margin: 1.8pt 0 0;
+      padding-left: 13pt;
+    }
+
+    .cv-bullets li {
+      margin-bottom: 1.3pt;
+      color: #111827;
+      font-size: 9.05pt;
+      line-height: 1.3;
+    }
+
+    .cv-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Skills list */
+    .cv-skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5pt;
+      font-size: 9.05pt;
+      line-height: 1.32;
+    }
+
+    .cv-skill-row strong {
+      color: #000000;
+    }
+
+    .cv-inline-link {
+      color: #111827;
+      text-decoration: none;
+    }
+
+    .cv-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .cv-sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar__left">
+      <a href="index.html" class="toolbar__btn">&larr; Back to Portfolio</a>
+      <span class="toolbar__note">Stage PFE CV &mdash; Single-page A4 ATS layout</span>
+    </div>
+    <div class="toolbar__actions">
+      <a href="assets/Ahmed_Yassine_Boujnah_CV_Stage_PFE.pdf" download class="toolbar__btn">Download PDF</a>
+      <button type="button" class="toolbar__btn toolbar__btn--primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="cv-sheet">
+    <!-- Header matching screenshot -->
+    <header class="cv-header">
+      <div class="cv-name-row">
+        <h1 class="cv-name">Ahmed Yassine Boujnah</h1>
+        <span class="cv-headline">Full-Stack Developer &amp; DevOps Engineering Student</span>
+      </div>
+
+      <div class="cv-contact-bar">
+        <a href="mailto:yassineboujnah567@gmail.com" class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2.5.5 7.5 5.6L19.5 5.5h-15zm15.5 2.4-7.4 5.5a1 1 0 0 1-1.2 0L4 7.9V19h16V7.9z"/></svg>
+          <span>yassineboujnah567@gmail.com</span>
+        </a>
+
+        <a href="https://yasineboujnah.github.io/myProfile/" target="_blank" rel="noopener noreferrer" class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>yasineboujnah.github.io/myProfile</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/yasine-boujnah-825601342" target="_blank" rel="noopener noreferrer" class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>linkedin.com/in/yasine-boujnah-825601342</span>
+        </a>
+
+        <a href="https://github.com/YasineBoujnah" target="_blank" rel="noopener noreferrer" class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>github.com/YasineBoujnah</span>
+        </a>
+
+        <span class="cv-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>Moknine, Monastir, Tunisia</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- OBJECTIVE -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">OBJECTIVE</h2>
+      <p class="cv-objective">
+        Final-year IT undergraduate (Licentiate Degree, 2024&ndash;2027) at ISET Sousse with hands-on experience designing and deploying full-stack web applications using Java (Spring Boot), C# (.NET), Angular, React, TypeScript, MySQL, and PostgreSQL. Skilled in REST/SOAP web services, WebSocket real-time systems, JWT authentication, and Dockerized workflows. Seeking a <strong>Stage PFE (End-of-Studies Internship)</strong> as a Full-Stack or Software Engineering Intern to contribute clean architecture and production-ready code.
+      </p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">TECHNICAL PROJECTS</h2>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Smart E-Commerce Inventory Hub (SoaProject)</span>
+            <span class="cv-entry-sub">&ndash; Full-Stack Java Spring Boot &amp; React SOA</span>
+            <a href="https://github.com/YasineBoujnah/SoaProject" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="View SoaProject on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">11/2026</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Engineered a decoupled Service-Oriented Architecture REST API using Java 25, Spring Boot 4, Spring Data JPA, H2 database, Java <code>record</code> DTOs, and centralized <code>@RestControllerAdvice</code> exception handling.</li>
+          <li>Integrated live currency exchange rates (<code>open.er-api.com</code>) via Spring <code>RestClient</code> and built a React 18 + Vite KPI dashboard for real-time TND, EUR, and USD inventory valuation.</li>
+        </ul>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Education Suite</span>
+            <span class="cv-entry-sub">&ndash; Multi-Portal Learning &amp; Course Reservation Platform</span>
+            <a href="https://github.com/YasineBoujnah/Education" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="View Education on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">04/2026</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Architected a 3-module monorepo combining a Spring Boot 4 (Java 17) REST &amp; SOAP backend (<code>jjwt</code>, <code>spring-security-crypto</code>) with MySQL persistence for users, courses, and reservations.</li>
+          <li>Built two dedicated Angular 16 applications: a JWT-authenticated Admin Dashboard with Chart.js analytics and SweetAlert2 notifications, and a responsive Bootstrap 5 Student Portal.</li>
+        </ul>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Real-Time Chat Application (chat)</span>
+            <span class="cv-entry-sub">&ndash; Spring WebSockets, Angular &amp; MySQL</span>
+            <a href="https://github.com/YasineBoujnah/chat" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="View chat on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">09/2026</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Developed a real-time 2-user messaging platform with Spring WebSockets, STOMP.js, Angular, and MySQL persistence via Spring Data JPA, packaged with Gradle and a backend <code>Dockerfile</code>.</li>
+        </ul>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Charity Management Platform (CharityPlatform)</span>
+            <span class="cv-entry-sub">&ndash; .NET Clean Architecture, Web, Mobile &amp; Docker</span>
+            <a href="https://github.com/chebilmedayoub/CharityPlatform" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="View CharityPlatform Repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">11/2026</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Contributed 9 commits to a multi-platform charity &amp; voucher system (Clean Architecture .NET API, EF Core, PostgreSQL, TypeScript web frontend, Kotlin Android &amp; Flutter mobile apps, Docker Compose).</li>
+          <li>Implemented partner invitation workflows, cryptographic QR voucher generation &amp; redemption, aid request CRUD, campaign budget release, donation/family registry management, and auth session handling.</li>
+        </ul>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Classic Cars Showcase &amp; E-Commerce Storefront</span>
+            <span class="cv-entry-sub">&ndash; Angular 17 SSR (Vercel &amp; GH Pages)</span>
+            <a href="https://old-car-angular.vercel.app/" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="Open Live App">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">01/2026</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Created and deployed Angular 17 Server-Side Rendered (SSR) web applications (<code>Old_Car_Angular</code> &amp; <code>ecomerce_angular</code>) featuring live search, Bootstrap 5 modals, SweetAlert2 feedback, and REST CRUD integration.</li>
+        </ul>
+      </article>
+
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Library Management System (libraryy.github.io)</span>
+            <span class="cv-entry-sub">&ndash; Full-Stack PHP &amp; MySQL</span>
+            <a href="https://github.com/YasineBoujnah/libraryy.github.io" target="_blank" rel="noopener noreferrer" class="cv-ext-link" title="View on GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </span>
+          <span class="cv-entry-date">12/2024 &ndash; 12/2025</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Developed a PHP and MySQL management system handling book catalog CRUD, cover image uploads, client authentication, reservation tracking, and an admin control panel.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">EDUCATION</h2>
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Licentiate Degree (Licence) &ndash; Information Technology</span>
+          </span>
+          <span class="cv-entry-date">09/2024 &ndash; 06/2027 | Sousse, Tunisia</span>
+        </div>
+        <div class="cv-entry-org">ISET Sousse &mdash; Institut Sup&eacute;rieur des &Eacute;tudes Technologiques de Sousse</div>
+        <ul class="cv-bullets">
+          <li>Focus areas: Full-Stack Development, Web Development, Object-Oriented Languages, Software Architecture, and Problem Solving.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">TECHNICAL SKILLS</h2>
+      <div class="cv-skills-grid">
+        <div class="cv-skill-row">
+          <strong>Languages:</strong> Java, C#, TypeScript, JavaScript, Python, PHP, C, Dart, Kotlin, HTML5, CSS3
+        </div>
+        <div class="cv-skill-row">
+          <strong>Frameworks &amp; Libraries:</strong> Spring Boot (REST, JPA, WebSockets, SOAP, JWT), .NET (EF Core, Clean Architecture), Angular (16/17, SSR), React (Vite), Next.js, FastAPI, Node.js, Flutter, Bootstrap 5, Qt
+        </div>
+        <div class="cv-skill-row">
+          <strong>Databases, DevOps &amp; Tools:</strong> MySQL, PostgreSQL, H2, Docker &amp; Docker Compose, Git, GitHub, Swagger, Vercel, GitHub Pages, Figma, Cisco
+        </div>
+      </div>
+    </section>
+
+    <!-- TARGET ROLES & LINKS -->
+    <section class="cv-section">
+      <h2 class="cv-section-title">INTERNSHIP AVAILABILITY &amp; LINKS</h2>
+      <article class="cv-entry">
+        <div class="cv-entry-head">
+          <span class="cv-entry-title-wrap">
+            <span class="cv-entry-title">Stage PFE Candidate</span>
+            <span class="cv-entry-sub">&ndash; Software Engineer &middot; Full-Stack Developer &middot; Web &amp; Android Developer</span>
+          </span>
+          <span class="cv-entry-date">Available 2027 PFE | On-site / Remote</span>
+        </div>
+        <ul class="cv-bullets">
+          <li><strong>Portfolio Website:</strong> <a href="https://yasineboujnah.github.io/myProfile/" target="_blank" rel="noopener noreferrer" class="cv-inline-link">https://yasineboujnah.github.io/myProfile</a> &bull; <strong>Email:</strong> <a href="mailto:yassineboujnah567@gmail.com" class="cv-inline-link">yassineboujnah567@gmail.com</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/yasine-boujnah-825601342" target="_blank" rel="noopener noreferrer" class="cv-inline-link">https://www.linkedin.com/in/yasine-boujnah-825601342</a> &bull; <strong>GitHub:</strong> <a href="https://github.com/YasineBoujnah" target="_blank" rel="noopener noreferrer" class="cv-inline-link">https://github.com/YasineBoujnah</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
